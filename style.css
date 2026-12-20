@@ -1,0 +1,167 @@
+* { box-sizing: border-box }
+:root {
+  --edge: clamp(24px, 3.2vw, 58px);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: #000;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+body { margin: 0 }
+[hidden] { display: none !important }
+.library { position: absolute; width: 0; height: 0 }
+svg { display: block }
+button, a { color: inherit; font: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+button { border: none; padding: 0; background: none; cursor: pointer }
+:is(button, a):focus-visible { outline: 2px solid; outline-offset: 5px }
+header {
+  position: absolute;
+  top: max(env(safe-area-inset-top), var(--edge));
+  left: var(--edge);
+  right: var(--edge);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 1;
+}
+.star { width: clamp(28px, 2.6vw, 42px); transition: transform 1.4s var(--ease) }
+.clock { display: flex; align-items: center; gap: .55rem; font-size: .9375rem; letter-spacing: -.025em; font-variant-numeric: tabular-nums }
+.clock svg { width: 1.24rem }
+#enter,.intro {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  user-select: none;
+}
+#enter:focus-visible { outline-offset: -7px }
+.hi {
+  width: min(41vw, 69vh, 640px);
+  overflow: visible;
+  transform: translate(3%, -2%);
+}
+.peek, .grip, .head, .eyes, .mouse path { transform-box: fill-box; transform-origin: center }
+.eyes { animation: blink 5.3s infinite }
+.head { transform-origin: 42% 84%; animation: curious 6s ease-in-out infinite }
+@keyframes blink {
+  0%, 35%, 39%, 90%, 94%, 100% { transform: scaleY(1) }
+  37%, 92% { transform: scaleY(.07) }
+}
+@keyframes curious {
+  0%, 32%, 76%, 100% { transform: rotate(0) }
+  46%, 60% { transform: rotate(-8deg) translateY(-2px) }
+}
+.hint, #replay {
+  position: absolute;
+  bottom: max(calc(1.6rem + env(safe-area-inset-bottom)), 6vh);
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: 1rem;
+  letter-spacing: -.025em;
+}
+.hint { font-size: .875rem; letter-spacing: .04em }
+.mouse { width: 1.1rem }
+.mouse path { animation: scroll 2.4s ease-in-out infinite }
+@keyframes scroll { 0%, 60%, 100% { transform: translateY(0) } 30% { transform: translateY(3px) } }
+.tap { display: none }
+@media (pointer:coarse) {
+  .tap { display: inline }
+  .mouse, .click { display: none }
+}
+.intro {
+  pointer-events: none;
+  font-size: min(10.2vw, 27vh, 12rem);
+  font-weight: 500;
+  letter-spacing: -.05em;
+  white-space: nowrap;
+  visibility: hidden;
+}
+.intro > div { overflow: hidden; padding: 0 .1em .07em }
+.intro span { display: inline-block; transform: translateY(116%) }
+.entering .star, .links .star { transform: rotate(180deg) }
+.entering #enter { cursor: default }
+.entering .hint { opacity: 0; transition: opacity .16s }
+.entering .hi { animation: farewell .46s .08s cubic-bezier(.6,0,.4,1) both }
+.entering .peek { transform: translate(-10px,4px) rotate(4deg); transition: transform .24s }
+@keyframes farewell { to { opacity: 0; transform: translate(3%,-16%) scale(.94) } }
+.entering .intro { visibility: visible }
+.entering .intro span { animation: rise .67s var(--ease) .44s forwards }
+.entering .intro span:nth-child(2) { animation-delay: .55s }
+.entering .intro span:last-child { animation-delay: .66s }
+@keyframes rise { to { transform: translateY(0) } }
+.entering .intro > div { animation: leave .42s ease-in 1.83s forwards }
+@keyframes leave { to { opacity: 0; transform: translateY(-.22em) } }
+
+main {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  padding: max(6.75rem, calc(var(--edge) + 60px)) var(--edge) 7rem;
+}
+.directory { width: min(100%, 39rem) }
+.name { display: flex; align-items: flex-end; justify-content: space-between; overflow: hidden }
+h1 {
+  font-size: clamp(4rem, min(18vw, 15vh), 8rem);
+  line-height: 1.03;
+  font-weight: 500;
+  letter-spacing: -.065em;
+  margin: 0 0 .16em -.04em;
+  outline: none;
+}
+.friend { width: 26%; margin: 0 -2% 0 0; transition: transform .55s var(--ease) }
+.friend:hover { transform: translateY(-3%) rotate(6deg) }
+nav { border-bottom: 1px solid }
+a {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: clamp(.85rem, 2.4vw, 1.4rem);
+  padding: 0 .12em;
+  min-height: clamp(4.5rem, 9.6vh, 5.8rem);
+  font-size: clamp(1.4rem, 3.8vw, 2rem);
+  letter-spacing: -.045em;
+  border-top: 1px solid;
+}
+a svg { width: .9em; transition: transform .4s var(--ease) }
+a span { transition: transform .4s var(--ease) }
+a small { margin-left: auto; font-size: clamp(.875rem, 2vw, 1rem); letter-spacing: -.02em }
+#replay { min-height: 44px; margin-bottom: -11px }
+@media (hover:hover) {
+  a:hover span { transform: translateX(6px) }
+  a:hover svg { transform: rotate(-9deg) scale(1.12) }
+  #replay:hover { text-decoration: underline; text-underline-offset: .25em }
+}
+.links .name, .links a, .links #replay { animation: show .6s var(--ease) both }
+.links a:nth-child(1) { animation-delay: .07s }
+.links a:nth-child(2) { animation-delay: .13s }
+.links a:nth-child(3) { animation-delay: .19s }
+.links a:nth-child(4) { animation-delay: .25s }
+.links #replay { animation-delay: .32s }
+@keyframes show { from { opacity: 0; transform: translateY(20px) } }
+@media (max-aspect-ratio: 5/4) { .hi { width: min(58vw, 60vh) } }
+@media (max-width: 600px) {
+  .hi { width: min(72vw, 60vh) }
+  .clock { font-size: .875rem }
+  .hint { font-size: .8125rem }
+  #replay { font-size: .9375rem }
+  a { min-height: clamp(4rem, 9vh, 5rem) }
+  .intro { font-size: 11vw }
+}
+@media (max-width: 360px) {
+  :root { --edge: 16px }
+  a { gap: .5rem; font-size: 1.2rem }
+  a small { font-size: .8125rem }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+  .entering #enter { visibility: hidden }
+  .entering .intro span { transform: none }
+}
